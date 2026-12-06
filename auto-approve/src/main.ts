@@ -1,5 +1,5 @@
 import * as core from '@actions/core'
-import { IPRProcessorOptions, PRProcessor } from './pr-processor'
+import { IPRProcessorOptions, PRProcessor } from './pr-processor.js'
 
 /**
  * The main function for the action.

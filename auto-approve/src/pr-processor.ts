@@ -1,17 +1,21 @@
 import { context, getOctokit } from '@actions/github'
 import { GitHub } from '@actions/github/lib/utils'
-import { components } from '@octokit/openapi-types'
 
 export interface IPRProcessorOptions {
   repoToken: string
   approvalMessage: string
 }
 
-export type OctokitPR = components['schemas']['pull-request-simple']
-export type OctokitPRReview = components['schemas']['pull-request-review']
+type GitHubClient = InstanceType<typeof GitHub>
+export type OctokitPR = Awaited<
+  ReturnType<GitHubClient['rest']['pulls']['list']>
+>['data'][number]
+export type OctokitPRReview = Awaited<
+  ReturnType<GitHubClient['rest']['pulls']['listReviews']>
+>['data'][number]
 
 export class PRProcessor {
-  readonly client: InstanceType<typeof GitHub>
+  readonly client: GitHubClient
   readonly options: IPRProcessorOptions
 
   constructor(options: IPRProcessorOptions) {
